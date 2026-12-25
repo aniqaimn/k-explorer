@@ -1,0 +1,60 @@
+---
+title: "2026-04-02 skill booster"
+author: "Aniq Aiman Rahman"
+date: "2026-04-02"
+output: html_document
+---
+
+```{r Install Shiny Package}
+
+install.packages("shiny")
+library(shiny)
+install.packages("DT") # for interactive tables
+install.packages("patchwork") # for multi panel
+install.packages("plotly") 
+
+```
+
+```{r Run K-Explorer}
+
+runApp("K-Explorer")
+
+```
+
+```{r To Check Both Datasets}
+
+### CHECK THE DATASET ###
+
+# to see which title has more than 1 row
+recommendation_summary %>%
+  count(title_clean) %>%
+  filter(n > 1)
+
+kdrama_dataset %>%
+  count(title_clean) %>%
+  filter(n > 1)
+
+# to check the duplicate
+duplicate <-  kdrama_dataset%>%
+  group_by(title_clean) %>%
+  filter(n() > 1) %>%
+  arrange(title_clean) 
+
+# tow check how many overlap for both datadsets based on the title clean
+inner_join(kdrama_dataset, recommendation_summary, by = "title_clean") %>%
+  summarise(n_matches = n())
+
+```
+
+```{r Merge Both Dataset}
+
+# joined to kdrama_dataset
+kdrama_final <- left_join(kdrama_dataset,
+    # drop one title since we dont want both title column in the same df
+    recommendation_summary %>% select(-title),
+    by = "title_clean"
+  )
+View(kdrama_final)
+
+```
+

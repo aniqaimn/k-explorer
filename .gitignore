@@ -1,0 +1,8 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+rsconnect/
+
+# saved watchlists; the app creates this file when it is missing
+K-Explorer/user_drama_status.csv
