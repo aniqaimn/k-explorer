@@ -143,7 +143,7 @@ ui <- fluidPage(
                   "sort_order",
                   "Order:",
                   choices = c("Descending" = "desc", "Ascending" = "asc"),
-                  selected = "asc",
+                  selected = "desc",
                   inline = TRUE
                 ),
               )

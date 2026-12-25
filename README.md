@@ -56,7 +56,8 @@ Recommendations come from filtering and sorting on your preferences, not from a 
 ```
 ├── K-Explorer/
 │   ├── app.R               # Shiny app
-│   └── kdrama_final.rds    # cleaned dataset used by the app
+│   ├── kdrama_final.rds    # cleaned dataset used by the app
+│   └── manifest.json       # R packages needed for hosting
 ├── prepare_data.R          # builds kdrama_final.rds
 ├── kdrama1_df.R            # cleans the drama data
 ├── kdrama2_df.R            # summarizes the reviews
