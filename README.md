@@ -1,5 +1,7 @@
 # K-Explorer 🎬
 
+**[Try the live app](https://01a2aec4-69fb-c242-e633-dcf78102643c.share.connect.posit.cloud/)**
+
 An interactive R Shiny app for exploring Korean dramas and finding the next one to watch. It covers more than 1,700 dramas from 1975 to 2025, with average review scores for 700 of them.
 
 I built this as my final project for COMPFOR 133.
